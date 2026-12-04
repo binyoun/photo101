@@ -124,6 +124,13 @@
         .task .ans li { margin: 3px 0; }
         .task .ans a { color: var(--red); text-decoration: none; }
         .task .ans .btn { color: var(--ink); }
+        #ext-form { display: grid; gap: 10px; margin: 10px 0; max-width: 460px; }
+        #ext-form label { display: grid; gap: 3px; font-weight: 600; color: var(--ink); font-size: .92rem; }
+        #ext-form input, #ext-form select { font: inherit; font-weight: 400; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+        #ext-form input:focus, #ext-form select:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+        #ext-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+        #ext-msg { min-height: 1.3em; font-weight: 600; }
+        #ext-msg.ok { color: #1f7a3d; } #ext-msg.bad { color: var(--red); }
         .task .ans b { color: var(--ink); }
         .task .ans .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
         .task .ans .btn { font-size: .88rem; padding: 7px 13px; }
@@ -285,7 +292,22 @@
                 </details>
                 <details class="task t-sun" data-keys="extension extend deadline late sick special consideration more time">
                     <summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Ask for an extension<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-                    <div class="ans"><p>To request a short extension (up to 7 calendar days), follow these steps:</p><ol><li>Fill out the official <a href="https://www.rmit.edu.au/content/dam/rmit/au/en/students/documents/my-course/assessment-results/application-extension.pdf" target="_blank" rel="noopener"><b>Extension Form</b></a> (PDF).</li><li>Email the form to your Course Coordinator, Bin: <b>bin.youn@rmit.edu.vn</b></li><li>Include in your email: (1) course name, (2) your full name, (3) student ID, (4) the extension date you are requesting, and (5) the form, attached.</li><li>Send it at least <b>one working day (24 hours) before</b> the original deadline.</li></ol><p>Already late? Submit as soon as you can and email your lecturer. For serious circumstances, apply for Special Consideration.</p><div class="acts"><a class="btn" href="https://www.rmit.edu.au/content/dam/rmit/au/en/students/documents/my-course/assessment-results/application-extension.pdf" target="_blank" rel="noopener">Download the form</a><a class="btn" href="mailto:bin.youn@rmit.edu.vn?subject=Extension%20request%3A%20Photography%20101">Email Bin</a></div></div>
+                    <div class="ans"><div id="ext-form-wrap" hidden>
+<p>Request a short extension (up to 7 calendar days) here. Requests close <b>one working day before the deadline, at 18:00</b> Vietnam time.</p>
+<ol><li>Fill out the official <a href="https://www.rmit.edu.au/content/dam/rmit/au/en/students/documents/my-course/assessment-results/application-extension.pdf" target="_blank" rel="noopener"><b>Extension Form</b></a> (PDF) and save it.</li><li>Put the PDF in your own OneDrive or Google Drive and copy its share link ("anyone with the link can view").</li><li>Fill in the boxes below. Nothing is uploaded here, only the link.</li></ol>
+<form id="ext-form" novalidate>
+<label>Full name<input name="name" required autocomplete="name" maxlength="80"></label>
+<label>Student number<input name="studentId" required placeholder="s1234567" maxlength="8" autocomplete="off"></label>
+<label>Assignment<select name="assignment" required></select></label>
+<label>New date you are asking for<input name="requestedDate" type="date" required></label>
+<label>Link to your Extension Form PDF<input name="pdfLink" type="url" required placeholder="https://..." maxlength="500"></label>
+<input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p id="ext-msg" role="status"></p>
+<div class="acts"><button class="btn primary" type="submit" id="ext-go">Send request</button></div>
+</form>
+<p>You will get a reply at your RMIT student email. Already late? Submit as soon as you can. For serious circumstances, apply for Special Consideration.</p>
+</div>
+<div id="ext-email-wrap"><p>To request a short extension (up to 7 calendar days), follow these steps:</p><ol><li>Fill out the official <a href="https://www.rmit.edu.au/content/dam/rmit/au/en/students/documents/my-course/assessment-results/application-extension.pdf" target="_blank" rel="noopener"><b>Extension Form</b></a> (PDF).</li><li>Email the form to your Course Coordinator, Bin: <b>bin.youn@rmit.edu.vn</b></li><li>Include in your email: (1) course name, (2) your full name, (3) student ID, (4) the extension date you are requesting, and (5) the form, attached.</li><li>Send it at least <b>one working day (24 hours) before</b> the original deadline.</li></ol><p>Already late? Submit as soon as you can and email your lecturer. For serious circumstances, apply for Special Consideration.</p><div class="acts"><a class="btn" href="https://www.rmit.edu.au/content/dam/rmit/au/en/students/documents/my-course/assessment-results/application-extension.pdf" target="_blank" rel="noopener">Download the form</a><a class="btn" href="mailto:bin.youn@rmit.edu.vn?subject=Extension%20request%3A%20Photography%20101">Email Bin</a></div></div></div>
                 </details>
                 <details class="task t-sky" data-keys="borrow camera loan equipment av room tripod sd card sony a6400 book sgs saigon south hanoi hn">
                     <summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>Borrow a camera or tripod<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
@@ -1116,6 +1138,7 @@ Thank you,
             { id: "A2", name: "Photographic Craft and Visual Analysis", due: "2026-12-04T18:00:00+07:00", what: "16 images, 4 short reflections and a 400-word visual analysis.", url: C + "/assignments/1289273", t169: "https://canva.link/1z4qaogxe5k54w3", a4: "https://canva.link/le1hc7ofyp45g05" },
             { id: "A3", name: "Final Folio", due: "2027-01-15T18:00:00+07:00", what: "20 to 30 connected images. Book your consultation in Week 8.", url: C + "/assignments/1289274", t169: "https://canva.link/6uixzxmn0iou77k", a4: "https://canva.link/uq79roivngmbe6s" },
         ];
+        window.PHOTO101_DUE = DUE;
         const WEEK1 = "2026-10-26";
         const WEEKS = ["", "Module 0 + 1: get set up, the fundamentals", "Module 1: the exposure triangle", "Modules 2 + 3: composition, light, Lightroom", "Module 4: photographic genres", "Module 4: visual analysis", "Self-study: finish and submit A2", "Module 4 wrap-up and quiz", "Module 5: plan your project, book a consultation", "Module 5: shoot your folio", "Module 5: edit, select and sequence", "Module 5: finish your folio", "Hand in your folio"];
         const MODULE_OF_WEEK = ["", "M1", "M1", "M2", "M4", "M4", "M4", "M4", "M5", "M5", "M5", "M5", "M5"];
@@ -1211,6 +1234,49 @@ Thank you,
             document.getElementById("help").scrollIntoView();
             faqReady.then(run);
         }
+    })();
+    </script>
+    <script>
+    // ---------- Extension request form (needs EXT_ENDPOINT; empty = email fallback stays) ----------
+    (() => {
+        const EXT_ENDPOINT = "";
+        const COURSE = "Photography 101";
+        const wrap = document.getElementById("ext-form-wrap"), emailWrap = document.getElementById("ext-email-wrap");
+        const form = document.getElementById("ext-form"), msg = document.getElementById("ext-msg");
+        if (!EXT_ENDPOINT || !form) return;
+        const DUE = window.PHOTO101_DUE || [];
+        const TZ = "Asia/Ho_Chi_Minh", DAY = 86400000;
+        const wd = (t) => new Date(t).toLocaleDateString("en-US", { timeZone: TZ, weekday: "short" });
+        // Cutoff: same clock time one working day earlier (weekends skipped).
+        const cutoff = (iso) => { let t = Date.parse(iso) - DAY; while (["Sat", "Sun"].includes(wd(t))) t -= DAY; return t; };
+        const ymd = (t) => new Date(t).toLocaleDateString("en-CA", { timeZone: TZ });
+        const open = DUE.filter((a) => Date.now() < cutoff(a.due));
+        if (!open.length) return; // all closed: the email card stays and explains Special Consideration
+        wrap.hidden = false; emailWrap.hidden = true;
+        const sel = form.assignment, date = form.requestedDate;
+        sel.innerHTML = open.map((a) => `<option value="${a.id}">${a.id} ${a.name} (due ${new Date(a.due).toLocaleDateString("en-GB", { timeZone: TZ, day: "numeric", month: "short" })})</option>`).join("");
+        const limits = () => { const a = open.find((x) => x.id === sel.value); const due = Date.parse(a.due); date.min = ymd(due + DAY); date.max = ymd(due + 7 * DAY); };
+        sel.addEventListener("change", limits); limits();
+        const say = (t, c) => { msg.textContent = t; msg.className = c || ""; };
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const f = Object.fromEntries(new FormData(form));
+            f.studentId = f.studentId.trim().toLowerCase(); f.name = f.name.trim(); f.pdfLink = f.pdfLink.trim();
+            if (!f.name) return say("Please add your full name.", "bad");
+            if (!/^s\d{7}$/.test(f.studentId)) return say("Student number looks like s1234567.", "bad");
+            if (!/^https:\/\//i.test(f.pdfLink)) return say("Paste the https share link to your PDF.", "bad");
+            if (!f.requestedDate || f.requestedDate < date.min || f.requestedDate > date.max) return say("Pick a date within 7 days after the due date.", "bad");
+            const a = open.find((x) => x.id === f.assignment);
+            if (Date.now() >= cutoff(a.due)) return say("Requests for this assignment have just closed. See Special Consideration.", "bad");
+            const go = document.getElementById("ext-go"); go.disabled = true; say("Sending...");
+            try {
+                const r = await fetch(EXT_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "submit", course: COURSE, name: f.name, studentId: f.studentId, assignment: a.id, assignmentName: a.name, dueAt: a.due, requestedDate: f.requestedDate, pdfLink: f.pdfLink, website: f.website }) });
+                const j = await r.json();
+                if (!j.ok) throw new Error(j.error || "failed");
+                form.reset(); limits(); say("Sent. Bin will reply to your RMIT student email.", "ok");
+            } catch (err) { say("That did not go through (" + (err.message || "error") + "). Please email bin.youn@rmit.edu.vn instead.", "bad"); }
+            go.disabled = false;
+        });
     })();
     </script>
 </body>
