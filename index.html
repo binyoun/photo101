@@ -124,7 +124,13 @@
         .task .ans li { margin: 3px 0; }
         .task .ans a { color: var(--red); text-decoration: none; }
         .task .ans .btn { color: var(--ink); }
-        #ext-form { display: grid; gap: 10px; margin: 10px 0; max-width: 460px; }
+        .task.ext-task[open] { grid-column: 1 / -1; }
+        .task.ext-task .ans { max-width: 640px; }
+        #ext-form { max-width: 520px; }
+        #ext-form input, #ext-form select { width: 100%; box-sizing: border-box; font-size: 1rem; min-height: 44px; }
+        @media (max-width: 640px) { .task.ext-task .ans { padding-left: 18px; padding-right: 18px; } #ext-form { max-width: none; } }
+        .task .ans .btn.primary { color: #fff; }
+        #ext-form { display: grid; gap: 10px; margin: 10px 0; }
         #ext-form label { display: grid; gap: 3px; font-weight: 600; color: var(--ink); font-size: .92rem; }
         #ext-form input, #ext-form select { font: inherit; font-weight: 400; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 12px; }
         #ext-form input:focus, #ext-form select:focus { outline: 2px solid var(--red); outline-offset: 1px; }
@@ -290,7 +296,7 @@
                     <summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>Submit my assignment<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
                     <div class="ans"><p>Export a web-friendly PDF (slide 2 of every template shows how) and submit it on Canvas by <b>18:00 Vietnam time</b> on the due date. Include your Statement of Authorship.</p><p>Forgot a file? Don't resubmit, that makes it late. Add the missing file as a comment on your existing submission.</p><div class="acts"><a class="btn" href="https://rmit.instructure.com/courses/174712/assignments/1289270" target="_blank" rel="noopener">Submit A1</a><a class="btn" href="https://rmit.instructure.com/courses/174712/assignments/1289273" target="_blank" rel="noopener">Submit A2</a><a class="btn" href="https://rmit.instructure.com/courses/174712/assignments/1289274" target="_blank" rel="noopener">Submit A3</a></div></div>
                 </details>
-                <details class="task t-sun" data-keys="extension extend deadline late sick special consideration more time">
+                <details class="task t-sun ext-task" data-keys="extension extend deadline late sick special consideration more time">
                     <summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Ask for an extension<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
                     <div class="ans"><div id="ext-form-wrap" hidden>
 <p>Request a short extension (up to 7 calendar days) here. Requests close <b>one working day before the deadline, at 18:00</b> Vietnam time.</p>
